@@ -10,3 +10,5 @@ tags
 my_tags
 *.swp
 .vim-session
+
+**/.claude/settings.local.json

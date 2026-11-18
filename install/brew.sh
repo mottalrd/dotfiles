@@ -22,6 +22,7 @@ apps=(
   gifsicle
   git
   git-extras
+  git-lfs
   gnu-sed
   grep
   hub
