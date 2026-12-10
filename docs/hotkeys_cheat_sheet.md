@@ -25,6 +25,12 @@ zsh uses emacs key bindings by default.
 | `Ctrl+k` | Not available. iTerm2 uses it for **Merge All Windows** (set by `./install.sh iterm`). zsh has no other key for this action. |
 | `Ctrl+y` | Paste the last deleted text |
 
+### Switch tabs (iTerm2)
+
+| Keys | Action |
+|---|---|
+| `Cmd+Shift+O` | **Open Quickly**: fuzzy search tabs by name, folder or command. Press `Enter` to jump. It also works when Claude Code runs in the tab. |
+
 ## iTerm2 setting
 
 `Option+b` types `∫` unless the Option key acts as Meta. To set it:
