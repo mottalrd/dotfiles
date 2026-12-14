@@ -1,0 +1,49 @@
+#!/bin/sh
+# Called by the choose-tree bindings in tmux/.tmux.conf.
+# Usage: tmux-goto <target> <own-client-tty>
+# If another client (iTerm2 tab) already shows the target session, focus that
+# tab and move it to the target. Else switch the own client, as tmux does by default.
+# The osascript lookup copies __go_open in system/.private. See docs/tmux.md.
+# Always exit 0 and print nothing: run-shell shows output and failures in a pane.
+target=$1
+own=$2
+
+session=$(tmux display-message -p -t "$target" '#{session_name}' 2>/dev/null) || exit 0
+
+# Own session (for example another window of it): switch in place.
+if [ "$session" = "$(tmux display-message -p -c "$own" '#{session_name}')" ]; then
+  tmux switch-client -Z -c "$own" -t "$target"
+  exit 0
+fi
+
+# First other client in tmux's list order.
+other=$(tmux list-clients -t "=$session" -F '#{client_tty}' | grep -vxF -- "$own" | head -n 1)
+
+if [ -n "$other" ] && osascript - "$other" >/dev/null 2>&1 <<'EOF'
+on run argv
+  set t to item 1 of argv
+  tell application "iTerm2"
+    repeat with w in windows
+      repeat with tb in tabs of w
+        repeat with s in sessions of tb
+          if (tty of s) is t then
+            select w
+            select tb
+            select s
+            activate
+            return
+          end if
+        end repeat
+      end repeat
+    end repeat
+  end tell
+  error "no iTerm2 tab with this tty" number 1
+end run
+EOF
+then
+  tmux switch-client -Z -c "$other" -t "$target"
+else
+  # No other client, or it is not an iTerm2 tab: fall back to the default switch.
+  tmux switch-client -Z -c "$own" -t "$target"
+fi
+exit 0

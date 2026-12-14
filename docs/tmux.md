@@ -46,12 +46,25 @@ The built-in tree view shows all sessions with a live preview.
 |---|---|
 | `Ctrl+b s` | Show all sessions |
 | `Ctrl+b w` | Show all sessions with their windows |
-| `Enter` | Switch to the selected item |
+| `Enter` | Go to the selected item. If another tab already shows that session, focus that tab. |
 | `x` | Kill the selected item |
 | `/` | Filter by name |
 | `q` or `Esc` | Close the view |
 
 Each open throwaway tab shows as one row.
+
+`Enter` follows the same rule as the `go*` commands, so two tabs never show the same session. `tmux/.tmux.conf` rebinds `s` and `w` to run `bin/tmux-goto`:
+
+- If another tab already shows the chosen session, iTerm2 focuses that tab and moves it to the chosen window.
+- The tab you opened the dashboard from stays on its throwaway session. Close it when you are done.
+- If several other tabs show the session, the script focuses the first one that tmux lists.
+- If that tab is not an iTerm2 tab, or the focus fails, this tab switches, as by default.
+- A pick inside your own session switches in place.
+
+To restore the default dashboard:
+
+1. Delete the two `bind` lines from `tmux/.tmux.conf`.
+2. Run `command tmux bind s choose-tree -Zs \; bind w choose-tree -Zw`. `source-file` alone does not restore the defaults in a running server.
 
 ## Key conflict
 
