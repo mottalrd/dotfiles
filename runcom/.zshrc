@@ -80,6 +80,16 @@ ZSH_TMUX_AUTOCONNECT=false
 ZSH_TMUX_AUTONAME_SESSION=true
 ZSH_TMUX_AUTOQUIT=true
 
+# New iTerm2 tab: start a per-tab tmux session. tmux deletes it once the tab
+# switches away (for example with gomanager). The tab closes only if tmux exits
+# cleanly. If tmux fails, you stay in a plain shell.
+# The tty checks skip non-interactive callers such as zsh -ic from scripts or Claude Code.
+# Shared with the personal machine: runs on both, and skips quietly where tmux is missing.
+# Design and how to keep a session: docs/tmux.md
+if [[ -z $TMUX && $TERM_PROGRAM == iTerm.app && -t 0 && -t 1 ]] && (( $+commands[tmux] )); then
+  command tmux new-session \; set-option destroy-unattached on && exit
+fi
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration

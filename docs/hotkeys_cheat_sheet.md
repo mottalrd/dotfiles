@@ -31,6 +31,17 @@ zsh uses emacs key bindings by default.
 |---|---|
 | `Cmd+Shift+O` | **Open Quickly**: fuzzy search tabs by name, folder or command. Press `Enter` to jump. It also works when Claude Code runs in the tab. |
 
+### tmux
+
+New iTerm2 tabs open in tmux. The design and how to keep a session are in [tmux.md](tmux.md). In a tmux tab, press `Ctrl+b` twice to move back one character.
+
+| Keys | Action |
+|---|---|
+| `Ctrl+b s` | Show all sessions (dashboard) |
+| `Ctrl+b w` | Show all sessions with their windows |
+| `Ctrl+b d` | Detach. A throwaway tab closes, and a project session keeps running. |
+| `Ctrl+b $` | Rename the session |
+
 ## iTerm2 setting
 
 `Option+b` types `∫` unless the Option key acts as Meta. To set it:
